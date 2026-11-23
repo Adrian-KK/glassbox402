@@ -1,0 +1,95 @@
+{
+  "paid-success": {
+    "balance": 9.99,
+    "totalIncome": 0.01,
+    "totalRequests": 1,
+    "funnel": {
+      "quoted": 1,
+      "paid": 1,
+      "delivered": 1,
+      "failed": 0,
+      "abandoned": 0,
+      "recovered": 0
+    }
+  },
+  "insufficient-then-recover": {
+    "balance": 0.995,
+    "totalIncome": 0.01,
+    "totalRequests": 1,
+    "funnel": {
+      "quoted": 2,
+      "paid": 1,
+      "delivered": 1,
+      "failed": 1,
+      "abandoned": 1,
+      "recovered": 1
+    }
+  },
+  "human-vs-bot": {
+    "balance": 9.78,
+    "totalIncome": 0.22,
+    "totalRequests": 2,
+    "funnel": {
+      "quoted": 2,
+      "paid": 2,
+      "delivered": 2,
+      "failed": 0,
+      "abandoned": 0,
+      "recovered": 0,
+      "blocked": 1
+    }
+  },
+  "pricing-points": {
+    "balance": 9.98,
+    "totalIncome": 0.02,
+    "totalRequests": 1,
+    "pricing": {
+      "suggestPrice": {
+        "input": {
+          "costPerCall": 0.002,
+          "callsPerMonth": 10000,
+          "margin": 0.5
+        },
+        "output": {
+          "suggested": 0.003,
+          "monthlyRevenue": 30,
+          "breakEvenCalls": 0
+        }
+      },
+      "comparePlans": {
+        "input": {
+          "callsPerMonth": 10000,
+          "subscriptionPrice": 20,
+          "perCallPrice": 0.003
+        },
+        "output": {
+          "subscriptionCost": 20,
+          "payPerCallCost": 30,
+          "cheaper": "subscription",
+          "breakEvenCalls": 6667
+        }
+      }
+    },
+    "funnel": {
+      "quoted": 1,
+      "paid": 1,
+      "delivered": 1,
+      "failed": 0,
+      "abandoned": 0,
+      "recovered": 0
+    }
+  },
+  "quote-expired": {
+    "balance": 9.99,
+    "totalIncome": 0.01,
+    "totalRequests": 1,
+    "funnel": {
+      "quoted": 1,
+      "paid": 1,
+      "delivered": 1,
+      "failed": 0,
+      "abandoned": 0,
+      "recovered": 0
+    }
+  }
+}

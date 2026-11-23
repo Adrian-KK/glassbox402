@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F2ED">
+  <title>Glassbox402 — the API payment ledger</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" data-i18n-aria="aria.site-nav">
+      <div class="sidebar-top">
+        <a class="brand" href="#/wrap" data-i18n-aria="aria.brand">
+          <span class="brand-mark">G<span>402</span></span>
+          <span class="brand-text"><span class="brand-name">Glassbox<strong>402</strong></span><small data-i18n="brand.tagline">THE API PAYMENT LEDGER</small></span>
+        </a>
+        <nav data-i18n-aria="aria.main-nav">
+          <a href="#/wrap" data-route="wrap"><span class="nav-num">01</span><span data-i18n="nav.wrap">Wrap</span></a>
+          <a href="#/dashboard" data-route="dashboard"><span class="nav-num">02</span><span data-i18n="nav.dashboard">Dashboard</span></a>
+          <a href="#/pricing" data-route="pricing"><span class="nav-num">03</span><span data-i18n="nav.pricing">Pricing</span></a>
+          <a href="#/tour" data-route="tour"><span class="nav-num">04</span><span data-i18n="nav.tour">产品讲解 / Tour</span></a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <span class="environment"><i></i><span data-i18n="sidebar.environment">HEDERA TESTNET-STYLE</span></span>
+        <span class="nav-note" data-i18n="sidebar.note">A WORKING DEMO / NO REAL FUNDS</span>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <label class="scenario-label" for="scenario"><span data-i18n="topbar.scenario">DEMO SCENARIO</span> <select id="scenario" data-i18n-aria="aria.scenario"></select></label>
+        <div class="topbar-right">
+          <button class="text-button lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="text-button lang-btn" type="button" data-lang="zh" aria-pressed="false">中文</button>
+          <button id="guide-replay" class="text-button" type="button" data-i18n="guide.replay">再看一次向导</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="simulation-banner"><span class="banner-symbol">✳</span><span><strong data-i18n="banner.strong">Demo simulation.</strong> <span data-i18n="banner.body">No real funds move. Settlement, HBAR and World ID verification are simulated.</span></span><span class="banner-end">LOCAL / 402</span></div>
+
+        <section id="view-wrap" class="view" aria-labelledby="wrap-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" data-i18n="wrap.eyebrow">01 / THE WORKBENCH</p>
+              <h1 id="wrap-title" data-i18n-html="wrap.heading">Put a price on<br><em>an API call.</em></h1>
+              <p class="lede" data-i18n="wrap.lede">Wrap an endpoint, make a request, and watch the payment move through the ledger.</p>
+            </div>
+            <div class="heading-aside">
+              <span data-i18n="wrap.aside.label">THE PROTOCOL, VISIBLE</span>
+              <strong data-i18n-html="wrap.aside.flow">Request <b>→</b> 402 <b>→</b> Pay <b>→</b> Deliver</strong>
+              <small data-i18n="wrap.aside.note">Everything runs in your browser.</small>
+            </div>
+          </div>
+          <p id="scenario-description" class="diagnosis"></p>
+          <div id="guide" class="panel" hidden>
+            <strong id="guide-title"></strong>
+            <p id="guide-text"></p>
+            <button id="guide-next" class="button button-dark" data-i18n="guide.next">下一步</button>
+            <button id="guide-close" class="button button-outline" data-i18n="guide.close">关闭 / 跳过</button>
+          </div>
+          <div class="wrap-grid">
+            <div class="stack">
+              <section class="panel command-panel">
+                <div class="section-heading">
+                  <div><span class="section-index" data-i18n="register.index">01 / REGISTER</span><h2 data-i18n="register.heading">Wrap an endpoint</h2></div>
+                  <span class="stamp" data-i18n="register.stamp">COMMAND LINE</span>
+                </div>
+                <p data-i18n="register.intro">Start with a URL and a price per call.</p>
+                <form id="command-form">
+                  <label for="command" data-i18n="register.command">YOUR COMMAND</label>
+                  <div class="terminal"><span aria-hidden="true">$</span><input id="command" autocomplete="off" spellcheck="false" placeholder="npx x402ify https://…"></div>
+                  <div class="form-actions">
+                    <button type="button" class="text-button" id="example-command" data-i18n="register.example">Use example ↗</button>
+                    <button class="button button-dark" type="submit"><span data-i18n="register.submit">Register lane</span> <span>↗</span></button>
+                  </div>
+                  <p class="fine-print" data-i18n="register.help">点 Use example 填入示例，再点 Register lane 注册。可添加 --human-pricing off 关闭未验证加价。</p>
+                  <p id="command-message" class="form-message" role="status"></p>
+                </form>
+              </section>
+              <section class="panel call-panel">
+                <div class="section-heading">
+                  <div><span class="section-index" data-i18n="call.index">02 / MAKE A CALL</span><h2 data-i18n="call.heading">Choose your lane（API 通道）</h2></div>
+                  <span class="stamp" data-i18n="call.stamp">LIVE IN BROWSER</span>
+                </div>
+                <label for="lane" data-i18n="call.endpoint">API ENDPOINT</label>
+                <select id="lane"></select>
+                <div id="lane-detail" class="lane-detail"></div>
+                <div class="toggle-row">
+                  <div><strong data-i18n="call.verified">Verified human</strong><small data-i18n="call.verified.help">Simulated World ID Selfie Check. Unverified callers pay 10× unless the lane opts out.</small></div>
+                  <label class="switch"><input id="verified" type="checkbox" checked data-i18n-aria="aria.verified"><span></span></label>
+                </div>
+                <div class="toggle-row">
+                  <div><strong data-i18n="call.only">Verification-only lane</strong><small data-i18n="call.only.help">Demo simulation: reject unverified callers with a 403.</small></div>
+                  <label class="switch"><input id="verification-only" type="checkbox" data-i18n-aria="aria.verification-only"><span></span></label>
+                </div>
+                <button id="call-api" class="button button-dark button-wide"><span data-i18n="call.submit">Call API</span> <span>→</span></button>
+              </section>
+              <section class="panel recovery-panel">
+                <div class="section-heading">
+                  <div><span class="section-index" data-i18n="failure.index">03 / RECOVER</span><h2 data-i18n="failure.heading">Rehearse a failure</h2></div>
+                  <span class="stamp amber" data-i18n="failure.stamp">FAILURE LAB</span>
+                </div>
+                <p data-i18n="failure.intro">See where a call breaks, then bring it back. These actions use the same demo wallet and ledger.</p>
+                <label for="failure-mode" data-i18n="failure.label">FAILURE MODE</label>
+                <select id="failure-mode">
+                  <option value="INSUFFICIENT_FUNDS" data-i18n="failure.INSUFFICIENT_FUNDS.label">Insufficient funds</option>
+                  <option value="QUOTE_EXPIRED" data-i18n="failure.QUOTE_EXPIRED.label">Expired quote</option>
+                  <option value="UPSTREAM_DELIVERY_FAILED" data-i18n="failure.UPSTREAM_DELIVERY_FAILED.label">Delivery failure after settlement</option>
+                </select>
+                <p id="failure-description" class="diagnosis"></p>
+                <div id="recovery-actions" class="recovery-actions"></div>
+                <p id="recovery-message" class="form-message" role="status"></p>
+              </section>
+            </div>
+            <aside class="stack">
+              <section class="wallet panel">
+                <div class="section-heading">
+                  <div><span class="section-index" data-i18n="wallet.index">DEMO WALLET / 001</span><h2 data-i18n="wallet.heading">Your balance</h2></div>
+                  <span class="status-dot" data-i18n="wallet.simulated">SIMULATED</span>
+                </div>
+                <div class="balance" id="wallet-balance">0 <span>HBAR</span></div>
+                <div class="wallet-address"><span data-i18n="wallet.address">ADDRESS</span><strong id="wallet-address"></strong></div>
+                <div class="topups">
+                  <button class="button button-outline" data-topup="1">+1 HBAR</button>
+                  <button class="button button-outline" data-topup="10">+10 HBAR</button>
+                </div>
+                <div class="minor-heading"><span data-i18n="wallet.activity">WALLET ACTIVITY</span><span data-i18n="wallet.demoOnly">DEMO ONLY</span></div>
+                <div id="wallet-history" class="wallet-history"></div>
+              </section>
+              <section class="panel xray" data-i18n-aria="aria.xray">
+                <strong data-i18n="xray.heading">协议 X-ray · 模拟演示</strong>
+                <div id="xray-steps"></div>
+                <p id="xray-detail" data-i18n="xray.placeholder">选择步骤查看事件与数值。</p>
+              </section>
+              <section id="coach" class="panel coach-card" aria-labelledby="coach-title" hidden>
+                <div class="section-heading">
+                  <div><span class="section-index" data-i18n="coach.index">04 / FAILURE COACH</span><h2 id="coach-title" data-i18n-html="coach.heading">Failure coach · <span lang="zh-CN">失败教练</span></h2></div>
+                  <span class="stamp amber" data-i18n="coach.stamp">COACH</span>
+                </div>
+                <div id="coach-body"></div>
+              </section>
+              <section class="receipt" aria-labelledby="receipt-title">
+                <div class="receipt-top"><span data-i18n="receipt.record">GLASSBOX402 / TRANSACTION RECORD</span><span>NO. 001</span></div>
+                <div class="receipt-title">
+                  <div><span class="section-index" data-i18n="receipt.index">THE 402 LOOP</span><h2 id="receipt-title" data-i18n-html="receipt.heading">The receipt<span>.</span></h2></div>
+                  <span class="receipt-icon" aria-hidden="true">↗</span>
+                </div>
+                <p class="receipt-intro" data-i18n="receipt.intro">A line-by-line record of each request, payment and response.</p>
+                <div class="receipt-columns"><span data-i18n="receipt.time">TIME / EVENT</span><span data-i18n="receipt.status">STATUS</span></div>
+                <div id="receipt-log" class="receipt-log" aria-live="polite"></div>
+                <div class="receipt-footer"><span data-i18n="receipt.end">END OF RECORD</span><span data-i18n="receipt.simulated">SIMULATED SETTLEMENT</span></div>
+              </section>
+              <section id="interpretation" class="panel" hidden aria-live="polite"></section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="view-dashboard" class="view" hidden aria-labelledby="dashboard-title">
+          <div class="page-heading compact">
+            <div>
+              <p class="eyebrow" data-i18n="dashboard.eyebrow">02 / THE LEDGER</p>
+              <h1 id="dashboard-title" data-i18n-html="dashboard.heading">Every call<br><em>accounted for.</em></h1>
+              <p class="lede" data-i18n="dashboard.lede">A clear view of what was quoted, paid and delivered.</p>
+            </div>
+            <div class="heading-aside">
+              <span data-i18n="dashboard.aside.label">SESSION REPORT</span>
+              <strong data-i18n="dashboard.aside.title">All activity, one ledger.</strong>
+              <small data-i18n="dashboard.aside.note">Scenario changes retain session activity.</small>
+            </div>
+          </div>
+          <div id="dashboard-content"></div>
+        </section>
+
+        <section id="view-pricing" class="view" hidden aria-labelledby="pricing-title">
+          <div class="page-heading compact">
+            <div>
+              <p class="eyebrow" data-i18n="pricing.eyebrow">03 / THE PRICING DESK</p>
+              <h1 id="pricing-title" data-i18n-html="pricing.heading">Make the numbers<br><em>make sense.</em></h1>
+              <p class="lede" data-i18n="pricing.lede">A starting point for pricing your API, and a way to compare the alternatives.</p>
+            </div>
+            <div class="heading-aside">
+              <span data-i18n="pricing.aside.label">ESTIMATES / USD</span>
+              <strong data-i18n="pricing.aside.title">One call at a time.</strong>
+              <small data-i18n="pricing.aside.note">Adjust the inputs to explore.</small>
+            </div>
+          </div>
+          <div class="pricing-grid">
+            <section class="panel">
+              <div class="section-heading">
+                <div><span class="section-index" data-i18n="pricing.estimate.index">01 / ESTIMATE</span><h2 data-i18n="pricing.estimate.heading">Price my API</h2></div>
+                <span class="stamp">USD</span>
+              </div>
+              <p data-i18n="pricing.formula">Suggested price = upstream cost × (1 + markup).</p>
+              <div class="input-grid">
+                <label><span data-i18n="pricing.cost">UPSTREAM COST / CALL ($)</span><input id="cost" type="number" min="0" step="0.000001" value="0.002"></label>
+                <label><span data-i18n="pricing.calls">EXPECTED MONTHLY CALLS</span><input id="calls" type="number" min="0" step="1" value="10000"></label>
+                <label><span data-i18n="pricing.fixed">FIXED MONTHLY COST ($) </span><span class="optional" data-i18n="pricing.optional">OPTIONAL</span><input id="fixed-cost" type="number" min="0" step="0.01" value="0"></label>
+              </div>
+              <label class="range-label" for="margin"><span data-i18n="pricing.markup">TARGET MARKUP / 加价率 </span><output id="margin-value">50%</output></label>
+              <input id="margin" type="range" min="0" max="200" step="1" value="50">
+              <div id="estimate-results" class="estimate-results"></div>
+              <div id="pricing-lens"></div>
+              <p class="fine-print" data-i18n="pricing.breakEven.help">Break-even covers fixed monthly cost using the contribution per call. With no fixed cost, it is 0 calls.</p>
+            </section>
+            <section class="panel">
+              <div class="section-heading">
+                <div><span class="section-index" data-i18n="pricing.compare.index">02 / COMPARE</span><h2 data-i18n="pricing.compare.heading">Subscription or per call?</h2></div>
+                <span class="stamp" data-i18n="pricing.monthly">MONTHLY</span>
+              </div>
+              <p data-i18n="pricing.compare.intro">Compare costs at your expected volume.</p>
+              <div class="input-grid">
+                <label><span data-i18n="pricing.compare.calls">MONTHLY CALLS</span><input id="compare-calls" type="number" min="0" step="1" value="10000"></label>
+                <label><span data-i18n="pricing.compare.subscription">SUBSCRIPTION PRICE ($)</span><input id="subscription" type="number" min="0" step="0.01" value="20"></label>
+                <label><span data-i18n="pricing.compare.perCall">PER-CALL PRICE ($)</span><input id="per-call" type="number" min="0" step="0.000001" value="0.003"></label>
+              </div>
+              <div id="comparison-results"></div>
+            </section>
+          </div>
+          <section class="panel tier-panel">
+            <div class="section-heading">
+              <div><span class="section-index" data-i18n="pricing.tiers.index">03 / ACCESS TIERS</span><h2 data-i18n="pricing.tiers.heading">One API, different rules.</h2></div>
+              <span class="stamp" data-i18n="pricing.simulation">DEMO SIMULATION</span>
+            </div>
+            <p data-i18n="pricing.tiers.intro">World ID verification is simulated. The selected lane's rules apply to calls in the workbench.</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th data-i18n="pricing.tiers.caller">CALLER / RULE</th><th data-i18n="pricing.tiers.price">PRICE</th><th data-i18n="pricing.tiers.best">BEST FOR</th></tr></thead>
+                <tbody>
+                  <tr><td data-i18n="call.verified">Verified human</td><td data-i18n="pricing.tiers.base">Base price</td><td data-i18n="pricing.tiers.human">Accessible pricing for verified people</td></tr>
+                  <tr><td data-i18n="pricing.tiers.unverified">Unverified caller</td><td data-i18n="pricing.tiers.multiplier">10× base price</td><td data-i18n="pricing.tiers.open">Open access with a premium for unverified traffic</td></tr>
+                  <tr><td data-i18n="call.only">Verification-only lane</td><td data-i18n="pricing.tiers.block">403 for unverified</td><td data-i18n="pricing.tiers.required">Endpoints that require a verified human</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="view-tour" class="view tour" hidden lang="zh-CN" aria-labelledby="tour-title">
+          <div class="page-heading compact">
+            <div>
+              <p class="eyebrow" data-i18n="tour.index">04 / 产品讲解</p>
+              <h1 id="tour-title" data-i18n-html="tour.heading">让每一次调用<br><em>都有迹可循。</em></h1>
+              <p class="lede" data-i18n="tour.lede">Glassbox402 是一个无需配置的按次付费 API 演示。从报价到返回数据，每一步都看得见。</p>
+            </div>
+            <div class="heading-aside">
+              <span data-i18n="tour.aside.label">产品导览 / 约 3 分钟</span>
+              <strong data-i18n="tour.aside.title">打开页面，即可体验。</strong>
+              <small data-i18n="tour.aside.note">无需登录，也无需真实钱包。</small>
+            </div>
+          </div>
+          <p lang="en" class="diagnosis" data-i18n="tour.summary">Glassbox402 is a browser-based simulation of per-call API payments. Choose an API lane and make a call to follow the quote, payment, verification and sample response. Explore the dashboard, pricing calculator and failure recovery controls. No real funds move.</p>
+          <div class="tour-grid">
+            <section class="panel tour-problem">
+              <span class="section-index" data-i18n="tour.problem.index">01 / 为什么做</span>
+              <h2 data-i18n="tour.problem.h">让试用按次付费变简单</h2>
+              <p data-i18n="tour.problem.p1">API 提供者往往需要先准备账户、密钥、部署和钱包，才能看到一笔支付。同时，定价、支付失败后的恢复，以及报价流失都缺少直观的答案。</p>
+              <p data-i18n="tour.problem.p2">这个静态演示把整个过程放进浏览器：先体验支付循环，再用账本和定价工具理解它。</p>
+            </section>
+            <section class="panel">
+              <span class="section-index" data-i18n="tour.steps.index">02 / 如何使用</span>
+              <h2 data-i18n="tour.steps.heading">四步体验</h2>
+              <ol class="tour-steps">
+                <li><b data-i18n="tour.step0.title">注册或选择 API</b><span data-i18n="tour.step0.text">在 Wrap 页填入示例命令并注册，或直接选择现有 lane。</span></li>
+                <li><b data-i18n="tour.step1.title">设置调用者</b><span data-i18n="tour.step1.text">切换模拟的人类验证状态，查看基础价、十倍价格或 403 拒绝。</span></li>
+                <li><b data-i18n="tour.step2.title">发起调用</b><span data-i18n="tour.step2.text">点击 Call API，在收据中查看报价、支付、验签、模拟结算与返回数据。</span></li>
+                <li><b data-i18n="tour.step3.title">查看与探索</b><span data-i18n="tour.step3.text">在 Dashboard 查看收入和漏斗；到 Pricing 试算价格，或演练失败恢复。</span></li>
+              </ol>
+            </section>
+          </div>
+          <section class="tour-section">
+            <div class="section-heading">
+              <div><span class="section-index" data-i18n="tour.features.index">03 / 设计亮点</span><h2 data-i18n="tour.features.heading">这个项目做了什么</h2></div>
+            </div>
+            <div class="improvement-list">
+              <div><b>01</b><h3 data-i18n="tour.feature0.title">零配置演示</h3><p data-i18n="tour.feature0.text">无需 Hedera 账户、API 密钥、Railway 或 MetaMask。</p></div>
+              <div><b>02</b><h3 data-i18n="tour.feature1.title">Price my API 定价器</h3><p data-i18n="tour.feature1.text">从成本、调用量和利润率出发估算价格。</p></div>
+              <div><b>03</b><h3 data-i18n="tour.feature2.title">转化漏斗分析</h3><p data-i18n="tour.feature2.text">查看报价、支付、交付和被放弃的报价。</p></div>
+              <div><b>04</b><h3 data-i18n="tour.feature3.title">支付失败恢复</h3><p data-i18n="tour.feature3.text">演练余额不足、报价过期与结算后交付失败。</p></div>
+              <div><b>05</b><h3 data-i18n="tour.feature4.title">内置演示钱包</h3><p data-i18n="tour.feature4.text">一键充值，直接体验调用，无需准备真实资金。</p></div>
+              <div><b>06</b><h3 data-i18n="tour.feature5.title">聚焦单链</h3><p data-i18n="tour.feature5.text">采用 Hedera 测试网风格，专注展示一个完整循环。</p></div>
+            </div>
+          </section>
+          <section class="tour-section tour-ideas">
+            <span class="section-index" data-i18n="tour.ideas.index">04 / 三个新创意</span>
+            <h2 data-i18n="tour.ideas.heading">定价、恢复、分析。</h2>
+            <p data-i18n-html="tour.ideas.text"><strong>定价器</strong>帮助找到起点；<strong>失败恢复</strong>让中断的调用有下一步；<strong>漏斗分析</strong>揭示报价在哪个环节流失。</p>
+          </section>
+          <section class="boundary">
+            <span class="section-index" data-i18n="tour.boundary.index">05 / 真实与模拟的边界</span>
+            <h2 data-i18n="tour.boundary.heading">真实执行，模拟资金。</h2>
+            <p data-i18n="tour.boundary.text">402 循环、钱包逻辑、定价数学和分析聚合都是真实运行在浏览器中的代码。链上结算、World ID 验证和 HBAR 均为演示模拟；不会转移任何真实资金。</p>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="site-footer"><span data-i18n-html="footer.project">GLASSBOX402 <b>/</b> AN INDEPENDENT PROJECT</span><span data-i18n-html="footer.note">BUILT FOR UNDERSTANDING <b>✳</b> NO REAL FUNDS MOVE</span></footer>
+  <script type="module" src="assets/js/i18n.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

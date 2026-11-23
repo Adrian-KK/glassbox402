@@ -1,0 +1,49 @@
+{
+  "id": "insufficient-then-recover",
+  "initialWallet": {
+    "address": "0.0.1001",
+    "balance": 0.005
+  },
+  "lanes": [
+    "jokes"
+  ],
+  "steps": [
+    {
+      "do": "callExpectFail",
+      "lane": "jokes",
+      "caller": {
+        "verified": true,
+        "payer": "0.0.1001"
+      },
+      "code": "INSUFFICIENT_FUNDS"
+    },
+    {
+      "do": "topUp",
+      "amount": 1
+    },
+    {
+      "do": "call",
+      "lane": "jokes",
+      "caller": {
+        "verified": true,
+        "payer": "0.0.1001"
+      }
+    },
+    {
+      "do": "recovered"
+    }
+  ],
+  "expected": {
+    "balance": 0.995,
+    "totalIncome": 0.01,
+    "totalRequests": 1,
+    "funnel": {
+      "quoted": 2,
+      "paid": 1,
+      "delivered": 1,
+      "failed": 1,
+      "abandoned": 1,
+      "recovered": 1
+    }
+  }
+}

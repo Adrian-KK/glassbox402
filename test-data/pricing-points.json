@@ -1,0 +1,60 @@
+{
+  "id": "pricing-points",
+  "initialWallet": {
+    "address": "0.0.1001",
+    "balance": 10
+  },
+  "lanes": [
+    "uniswap-pools"
+  ],
+  "steps": [
+    {
+      "do": "call",
+      "lane": "uniswap-pools",
+      "caller": {
+        "verified": true,
+        "payer": "0.0.1001"
+      }
+    }
+  ],
+  "expected": {
+    "balance": 9.98,
+    "totalIncome": 0.02,
+    "totalRequests": 1,
+    "pricing": {
+      "suggestPrice": {
+        "input": {
+          "costPerCall": 0.002,
+          "callsPerMonth": 10000,
+          "margin": 0.5
+        },
+        "output": {
+          "suggested": 0.003,
+          "monthlyRevenue": 30,
+          "breakEvenCalls": 0
+        }
+      },
+      "comparePlans": {
+        "input": {
+          "callsPerMonth": 10000,
+          "subscriptionPrice": 20,
+          "perCallPrice": 0.003
+        },
+        "output": {
+          "subscriptionCost": 20,
+          "payPerCallCost": 30,
+          "cheaper": "subscription",
+          "breakEvenCalls": 6667
+        }
+      }
+    },
+    "funnel": {
+      "quoted": 1,
+      "paid": 1,
+      "delivered": 1,
+      "failed": 0,
+      "abandoned": 0,
+      "recovered": 0
+    }
+  }
+}

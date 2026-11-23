@@ -1,0 +1,55 @@
+{
+  "id": "human-vs-bot",
+  "initialWallet": {
+    "address": "0.0.1001",
+    "balance": 10
+  },
+  "lanes": [
+    "token-price"
+  ],
+  "steps": [
+    {
+      "do": "call",
+      "lane": "token-price",
+      "caller": {
+        "verified": true,
+        "payer": "0.0.1001"
+      }
+    },
+    {
+      "do": "call",
+      "lane": "token-price",
+      "caller": {
+        "verified": false,
+        "payer": "0.0.1001"
+      }
+    },
+    {
+      "do": "callBlocked",
+      "lane": "token-price",
+      "caller": {
+        "verified": false,
+        "payer": "0.0.1001"
+      },
+      "code": "human_verification_required",
+      "laneOverrides": {
+        "humanVerifiedOnly": true,
+        "blockBots": true
+      }
+    }
+  ],
+  "expected": {
+    "balance": 9.78,
+    "totalIncome": 0.22,
+    "totalRequests": 2,
+    "funnel": {
+      "quoted": 2,
+      "paid": 2,
+      "delivered": 2,
+      "failed": 0,
+      "abandoned": 0,
+      "recovered": 0,
+      "blocked": 1
+    }
+  }
+}

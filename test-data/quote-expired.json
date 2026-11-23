@@ -1,0 +1,36 @@
+{
+  "id": "quote-expired",
+  "initialWallet": {
+    "address": "0.0.1001",
+    "balance": 10
+  },
+  "lanes": [
+    "weather"
+  ],
+  "steps": [
+    {
+      "do": "verifyExpired"
+    },
+    {
+      "do": "call",
+      "lane": "weather",
+      "caller": {
+        "verified": true,
+        "payer": "0.0.1001"
+      }
+    }
+  ],
+  "expected": {
+    "balance": 9.99,
+    "totalIncome": 0.01,
+    "totalRequests": 1,
+    "funnel": {
+      "quoted": 1,
+      "paid": 1,
+      "delivered": 1,
+      "failed": 0,
+      "abandoned": 0,
+      "recovered": 0
+    }
+  }
+}
